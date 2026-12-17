@@ -130,7 +130,7 @@ export const extractCharacterDetail = (html: string): CharacterDetail => {
       };
 
       innerObj.anime.title = animeInfo.find('.pi-name a').text().trim();
-      innerObj.anime.id = animeInfo.find('.pi-name a').attr('href')?.split('/').pop() || null;
+      innerObj.anime.id = animeInfo.find('.pi-name a').attr('href')?.split('/').filter(Boolean).pop() || null;
       innerObj.anime.poster = animeInfo.find('.pi-avatar img').attr('src') || null;
       innerObj.anime.typeAndYear = animeInfo.find('.pi-cast').text().trim();
 

@@ -27,7 +27,7 @@ export const extractSuggestions = (html: string): Suggestion[] => {
       type: null,
       duration: null,
     };
-    obj.id = $(el).attr('href')?.split('/').pop()?.split('?').at(0) || null;
+    obj.id = $(el).attr('href')?.split('?').at(0)?.split('/').filter(Boolean).pop() || null;
     obj.poster = $(el).find('.film-poster-img').attr('data-src') || null;
     const titleEL = $(el).find('.film-name');
     obj.title = titleEL.text() || null;

@@ -122,7 +122,7 @@ export const extractHomepage = (html: string): HomePage => {
         const titleEl = $(item).find('.film-detail .film-name a');
         obj.title = titleEl.attr('title') || null;
         obj.alternativeTitle = titleEl.attr('data-jname') || null;
-        obj.id = titleEl.attr('href')?.split('/').at(-1) || null;
+        obj.id = titleEl.attr('href')?.split('/').filter(Boolean).at(-1) || null;
 
         obj.poster = $(item).find('.film-poster .film-poster-img').attr('data-src') || null;
 
@@ -170,7 +170,7 @@ export const extractHomepage = (html: string): HomePage => {
         const titleEl = $(item).find('.film-detail .film-name .dynamic-name');
         obj.title = titleEl.attr('title') || null;
         obj.alternativeTitle = titleEl.attr('data-jname') || null;
-        obj.id = titleEl.attr('href')?.split('/').at(-1) || null;
+        obj.id = titleEl.attr('href')?.split('/').filter(Boolean).at(-1) || null;
 
         obj.poster = $(item).find('.film-poster img').attr('data-src') || null;
 
@@ -192,7 +192,10 @@ export const extractHomepage = (html: string): HomePage => {
     const normalizedDataType = (dataType.charAt(0).toLowerCase() +
       dataType.slice(1)) as keyof HomePage;
 
-    if ((normalizedDataType as string) === 'newOnHiAnime') {
+    if (
+      (normalizedDataType as string) === 'newOnHiAnime' ||
+      (normalizedDataType as string) === 'newOnAniwatch'
+    ) {
       response.newAdded = data;
     } else if (normalizedDataType in response) {
       (response[normalizedDataType] as AnimeFeatured[]) = data as AnimeFeatured[];
@@ -207,7 +210,7 @@ export const extractHomepage = (html: string): HomePage => {
           title: $(el).find('.film-name a').text() || null,
           rank: i + 1,
           alternativeTitle: $(el).find('.film-name a').attr('data-jname') || null,
-          id: $(el).find('.film-name a').attr('href')?.split('/').pop() || null,
+          id: $(el).find('.film-name a').attr('href')?.split('/').filter(Boolean).pop() || null,
           poster: $(el).find('.film-poster img').attr('data-src') || null,
         };
         return obj;

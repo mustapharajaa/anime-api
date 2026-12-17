@@ -122,7 +122,7 @@ export const extractDetailpage = (html: string): DetailAnime => {
       case 'Producers:':
         obj.producers = $(el)
           .find('a')
-          .map((i: number, producer: Element) => $(producer).attr('href')?.split('/').at(-1))
+          .map((i: number, producer: Element) => $(producer).attr('href')?.split('/').filter(Boolean).at(-1))
           .get() as string[];
         break;
       default:
@@ -142,7 +142,7 @@ export const extractDetailpage = (html: string): DetailAnime => {
           isActive: false,
         };
         innerObj.title = $(el).attr('title') || null;
-        innerObj.id = $(el).attr('href')?.split('/').pop() || null;
+        innerObj.id = $(el).attr('href')?.split('/').filter(Boolean).pop() || null;
         innerObj.alternativeTitle = $(el).find('.title').text();
         const posterStyle = $(el).find('.season-poster').attr('style');
 

@@ -29,7 +29,7 @@ export const extractNews = (html: string): NewsResponse => {
     };
 
     const link = $(el).find('.zrn-title').attr('href');
-    obj.id = link?.split('/').pop() || null;
+    obj.id = link?.split('/').filter(Boolean).pop() || null;
     obj.url = link || null;
 
     obj.title = $(el).find('.news-title').text().trim() || null;
